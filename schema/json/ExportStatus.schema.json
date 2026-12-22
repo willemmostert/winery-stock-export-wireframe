@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ExportStatus.schema.json",
+  "title": "ExportStatus",
+  "type": "string",
+  "enum": [
+    "quote",
+    "awaiting_payment",
+    "production",
+    "booked",
+    "docs_pending",
+    "on_water",
+    "delivered"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "MovementType.schema.json",
+  "title": "MovementType",
+  "type": "string",
+  "enum": [
+    "bottling_receipt",
+    "local_sale",
+    "export_dispatch",
+    "transfer",
+    "breakage",
+    "samples_marketing",
+    "cellar_door",
+    "return_from_trade",
+    "count_adj_plus",
+    "count_adj_minus"
+  ]
+}

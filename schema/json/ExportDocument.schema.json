@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ExportDocument.schema.json",
+  "title": "ExportDocument",
+  "type": "object",
+  "required": [
+    "doc_type",
+    "state"
+  ],
+  "properties": {
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "export_certificate",
+        "certificate_of_analysis",
+        "certificate_of_origin",
+        "label_approval",
+        "commercial_invoice",
+        "packing_list",
+        "bill_of_lading"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "n_a"
+      ]
+    },
+    "file_url": {
+      "type": "string"
+    }
+  }
+}

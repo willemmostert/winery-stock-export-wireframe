@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "Sku.schema.json",
+  "title": "Sku",
+  "type": "object",
+  "required": [
+    "sku_code",
+    "wine_name",
+    "cultivar",
+    "vintage",
+    "format",
+    "bottles_per_case",
+    "cost_per_bottle_zar",
+    "local_wholesale_zar"
+  ],
+  "properties": {
+    "sku_code": {
+      "type": "string",
+      "example": "KH-PIN-23"
+    },
+    "wine_name": {
+      "type": "string"
+    },
+    "cultivar": {
+      "type": "string"
+    },
+    "vintage": {
+      "type": "string",
+      "example": "2023"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "375ml",
+        "750ml",
+        "1.5L",
+        "3L"
+      ]
+    },
+    "bottles_per_case": {
+      "type": "integer"
+    },
+    "cost_per_bottle_zar": {
+      "type": "number"
+    },
+    "local_wholesale_zar": {
+      "type": "number"
+    },
+    "export_fob_usd": {
+      "type": "number"
+    },
+    "closure": {
+      "type": "string"
+    },
+    "reorder_point_bottles": {
+      "type": "integer"
+    },
+    "bottling_lead_weeks": {
+      "type": "integer"
+    }
+  }
+}

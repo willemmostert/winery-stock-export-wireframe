@@ -1,0 +1,96 @@
+date,ref,movement_type,sku,lot,bottles,from,to,done_by,note
+2026-10-01,MV-0001,Bottling receipt,KH-SAV-25,L-SAV25-02,3000,Bottling line,B Temp-controlled 14C,Marco,
+2026-10-02,MV-0002,Export dispatch,KH-SYR-22,L-SYR22-02,1680,B Temp-controlled 14C,Port of Cape Town,Sipho,See Export Orders
+2026-10-02,MV-0003,Bottling receipt,KH-PIN-22,L-PIN22-02,3000,Bottling line,C Bonded export cage,Sipho,
+2026-10-03,MV-0004,Local sale,KH-CHR-23,L-CHR23-01,60,B Temp-controlled 14C,Trade customer,Annelie,
+2026-10-04,MV-0005,Cycle count adj -,KH-GRR-21,L-GRR21-01,6,B Temp-controlled 14C,B Temp-controlled 14C,Thabo,See Cycle Count
+2026-10-04,MV-0006,Local sale,KH-GRM-21,L-GRM21-03,60,C Bonded export cage,Trade customer,Thabo,
+2026-10-06,MV-0007,Local sale,KH-ROS-25,L-ROS25-01,360,A Ambient,Trade customer,Lerato,
+2026-10-07,MV-0008,Samples / marketing,KH-SAV-25,L-SAV25-01,6,B Temp-controlled 14C,Marketing,Thabo,Trade tasting / press
+2026-10-07,MV-0009,Cellar door,KH-SAV-25,L-SAV25-01,36,B Temp-controlled 14C,Tasting room,Marco,
+2026-10-08,MV-0010,Transfer,KH-CHB-25,L-CHB25-01,60,B Temp-controlled 14C,D Dispatch,Sipho,
+2026-10-09,MV-0011,Local sale,KH-STR-23,L-STR23-01,36,B Temp-controlled 14C,Trade customer,Lerato,
+2026-10-10,MV-0012,Export dispatch,KH-PIN-22,L-PIN22-01,2520,C Bonded export cage,Port of Cape Town,Annelie,See Export Orders
+2026-10-11,MV-0013,Local sale,KH-CHR-23,L-CHR23-01,120,B Temp-controlled 14C,Trade customer,Marco,
+2026-10-12,MV-0014,Bottling receipt,KH-GRN-23,L-GRN23-02,2400,Bottling line,C Bonded export cage,Sipho,
+2026-10-13,MV-0015,Bottling receipt,KH-GRN-23,L-GRN23-01,2400,Bottling line,B Temp-controlled 14C,Thabo,
+2026-10-13,MV-0016,Local sale,KH-SAV-25,L-SAV25-01,36,B Temp-controlled 14C,Trade customer,Thabo,
+2026-10-14,MV-0017,Cellar door,KH-CHR-23,L-CHR23-02,24,C Bonded export cage,Tasting room,Thabo,
+2026-10-15,MV-0018,Transfer,KH-GRN-23,L-GRN23-02,240,C Bonded export cage,D Dispatch,Marco,
+2026-10-16,MV-0019,Return from trade,KH-STR-23,L-STR23-01,6,Customer,B Temp-controlled 14C,Thabo,
+2026-10-17,MV-0020,Cellar door,KH-CHB-25,L-CHB25-02,6,C Bonded export cage,Tasting room,Lerato,
+2026-10-17,MV-0021,Cellar door,KH-SAV-25,L-SAV25-01,24,B Temp-controlled 14C,Tasting room,Annelie,
+2026-10-18,MV-0022,Export dispatch,KH-CHB-25,L-CHB25-01,2520,B Temp-controlled 14C,Port of Cape Town,Sipho,See Export Orders
+2026-10-18,MV-0023,Local sale,KH-CAB-21,L-CAB21-01,36,B Temp-controlled 14C,Trade customer,Annelie,
+2026-10-19,MV-0024,Local sale,KH-PIN-23,L-PIN23-02,240,C Bonded export cage,Trade customer,Thabo,
+2026-10-19,MV-0025,Local sale,KH-CHB-25,L-CHB25-03,36,C Bonded export cage,Trade customer,Annelie,
+2026-10-20,MV-0026,Cycle count adj +,KH-CHR-23,L-CHR23-01,7,B Temp-controlled 14C,B Temp-controlled 14C,Thabo,
+2026-10-21,MV-0027,Bottling receipt,KH-MCC-NV,L-MCC25-02,3000,Bottling line,C Bonded export cage,Sipho,
+2026-10-23,MV-0028,Bottling receipt,KH-SYR-22,L-SYR22-01,3000,Bottling line,B Temp-controlled 14C,Thabo,
+2026-10-24,MV-0029,Local sale,KH-CHB-25,L-CHB25-03,120,C Bonded export cage,Trade customer,Annelie,
+2026-10-24,MV-0030,Local sale,KH-PIN-23,L-PIN23-01,240,B Temp-controlled 14C,Trade customer,Lerato,
+2026-10-25,MV-0031,Samples / marketing,KH-CHB-25,L-CHB25-02,6,C Bonded export cage,Marketing,Annelie,Trade tasting / press
+2026-10-26,MV-0032,Export dispatch,KH-CHR-23,L-CHR23-02,2520,C Bonded export cage,Port of Cape Town,Sipho,See Export Orders
+2026-10-27,MV-0033,Export dispatch,KH-CHB-25,L-CHB25-02,1680,C Bonded export cage,Port of Cape Town,Marco,See Export Orders
+2026-10-27,MV-0034,Local sale,KH-ROS-25,L-ROS25-02,120,B Temp-controlled 14C,Trade customer,Sipho,
+2026-10-28,MV-0035,Cellar door,KH-GRR-21,L-GRR21-02,12,B Temp-controlled 14C,Tasting room,Thabo,
+2026-10-29,MV-0036,Local sale,KH-GRN-23,L-GRN23-01,240,B Temp-controlled 14C,Trade customer,Marco,
+2026-10-29,MV-0037,Cycle count adj +,KH-CHB-24,L-CHB24-02,2,B Temp-controlled 14C,B Temp-controlled 14C,Marco,
+2026-10-30,MV-0038,Cycle count adj -,KH-PIN-22,L-PIN22-02,9,C Bonded export cage,C Bonded export cage,Thabo,See Cycle Count
+2026-10-30,MV-0039,Bottling receipt,KH-CHR-23,L-CHR23-01,1800,Bottling line,B Temp-controlled 14C,Lerato,
+2026-10-31,MV-0040,Breakage,KH-OVC-22,L-OVC22-01,3,C Bonded export cage,Write-off,Lerato,"Forklift knock, bay B-04"
+2026-10-31,MV-0041,Bottling receipt,KH-CAB-21,L-CAB21-01,3000,Bottling line,B Temp-controlled 14C,Lerato,
+2026-11-01,MV-0042,Bottling receipt,KH-GRR-21,L-GRR21-02,2400,Bottling line,B Temp-controlled 14C,Annelie,
+2026-11-02,MV-0043,Return from trade,KH-PIN-22,L-PIN22-01,12,Customer,C Bonded export cage,Annelie,
+2026-11-02,MV-0044,Bottling receipt,KH-PIN-23,L-PIN23-02,1200,Bottling line,C Bonded export cage,Annelie,
+2026-11-03,MV-0045,Samples / marketing,KH-PIN-23,L-PIN23-02,6,C Bonded export cage,Marketing,Thabo,Trade tasting / press
+2026-11-04,MV-0046,Return from trade,KH-CHB-25,L-CHB25-02,6,Customer,C Bonded export cage,Annelie,
+2026-11-05,MV-0047,Export dispatch,KH-GRN-23,L-GRN23-01,1680,B Temp-controlled 14C,Port of Cape Town,Marco,See Export Orders
+2026-11-05,MV-0048,Bottling receipt,KH-GRN-23,L-GRN23-02,2400,Bottling line,C Bonded export cage,Thabo,
+2026-11-06,MV-0049,Local sale,KH-OVC-22,L-OVC22-01,240,C Bonded export cage,Trade customer,Annelie,
+2026-11-07,MV-0050,Export dispatch,KH-SAV-25,L-SAV25-02,2520,B Temp-controlled 14C,Port of Cape Town,Marco,See Export Orders
+2026-11-09,MV-0051,Bottling receipt,KH-CHB-25,L-CHB25-03,1200,Bottling line,C Bonded export cage,Sipho,
+2026-11-09,MV-0052,Cycle count adj +,KH-CHB-25,L-CHB25-01,4,B Temp-controlled 14C,B Temp-controlled 14C,Thabo,
+2026-11-10,MV-0053,Samples / marketing,KH-GRM-21,L-GRM21-03,12,C Bonded export cage,Marketing,Sipho,Trade tasting / press
+2026-11-10,MV-0054,Cellar door,KH-CHR-23,L-CHR23-02,24,C Bonded export cage,Tasting room,Marco,
+2026-11-11,MV-0055,Local sale,KH-CHB-25,L-CHB25-03,36,C Bonded export cage,Trade customer,Thabo,
+2026-11-12,MV-0056,Transfer,KH-CIN-24,L-CIN24-01,60,C Bonded export cage,D Dispatch,Marco,
+2026-11-13,MV-0057,Transfer,KH-PIN-22,L-PIN22-02,120,C Bonded export cage,D Dispatch,Sipho,
+2026-11-13,MV-0058,Local sale,KH-PIN-22,L-PIN22-02,36,C Bonded export cage,Trade customer,Marco,
+2026-11-14,MV-0059,Cycle count adj -,KH-STR-23,L-STR23-01,8,B Temp-controlled 14C,B Temp-controlled 14C,Annelie,See Cycle Count
+2026-11-15,MV-0060,Return from trade,KH-CHB-25,L-CHB25-01,6,Customer,B Temp-controlled 14C,Lerato,
+2026-11-15,MV-0061,Cellar door,KH-GRM-21,L-GRM21-02,24,A Ambient,Tasting room,Sipho,
+2026-11-16,MV-0062,Bottling receipt,KH-PIN-22,L-PIN22-03,1200,Bottling line,B Temp-controlled 14C,Sipho,
+2026-11-18,MV-0063,Bottling receipt,KH-MCC-NV,L-MCC25-02,3000,Bottling line,C Bonded export cage,Thabo,
+2026-11-19,MV-0064,Local sale,KH-PIN-23,L-PIN23-01,360,B Temp-controlled 14C,Trade customer,Sipho,
+2026-11-20,MV-0065,Local sale,KH-GRN-23,L-GRN23-01,60,B Temp-controlled 14C,Trade customer,Marco,
+2026-11-20,MV-0066,Local sale,KH-SAV-25,L-SAV25-01,360,B Temp-controlled 14C,Trade customer,Annelie,
+2026-11-21,MV-0067,Bottling receipt,KH-GRN-23,L-GRN23-01,1800,Bottling line,B Temp-controlled 14C,Marco,
+2026-11-21,MV-0068,Export dispatch,KH-CHR-23,L-CHR23-02,1680,C Bonded export cage,Port of Cape Town,Lerato,See Export Orders
+2026-11-22,MV-0069,Transfer,KH-PIN-22,L-PIN22-01,120,C Bonded export cage,D Dispatch,Annelie,
+2026-11-23,MV-0070,Local sale,KH-CHR-23,L-CHR23-02,240,C Bonded export cage,Trade customer,Lerato,
+2026-11-23,MV-0071,Export dispatch,KH-CAB-21,L-CAB21-02,2520,B Temp-controlled 14C,Port of Cape Town,Marco,See Export Orders
+2026-11-24,MV-0072,Local sale,KH-CHB-24,L-CHB24-01,240,B Temp-controlled 14C,Trade customer,Thabo,
+2026-11-24,MV-0073,Bottling receipt,KH-SYR-22,L-SYR22-02,3000,Bottling line,B Temp-controlled 14C,Thabo,
+2026-11-25,MV-0074,Cellar door,KH-STR-23,L-STR23-01,12,B Temp-controlled 14C,Tasting room,Thabo,
+2026-11-26,MV-0075,Local sale,KH-MCC-NV,L-MCC25-02,360,C Bonded export cage,Trade customer,Sipho,
+2026-11-27,MV-0076,Local sale,KH-PIN-23,L-PIN23-01,120,B Temp-controlled 14C,Trade customer,Lerato,
+2026-11-28,MV-0077,Local sale,KH-CHB-25,L-CHB25-01,60,B Temp-controlled 14C,Trade customer,Sipho,
+2026-12-01,MV-0078,Cycle count adj +,KH-GRM-21,L-GRM21-02,7,A Ambient,A Ambient,Sipho,
+2026-12-02,MV-0079,Local sale,KH-SAV-25,L-SAV25-01,120,B Temp-controlled 14C,Trade customer,Sipho,
+2026-12-03,MV-0080,Samples / marketing,KH-CHB-25,L-CHB25-01,18,B Temp-controlled 14C,Marketing,Thabo,Trade tasting / press
+2026-12-04,MV-0081,Export dispatch,KH-CHB-24,L-CHB24-01,1680,B Temp-controlled 14C,Port of Cape Town,Lerato,See Export Orders
+2026-12-05,MV-0082,Local sale,KH-CAB-21,L-CAB21-01,36,B Temp-controlled 14C,Trade customer,Annelie,
+2026-12-06,MV-0083,Export dispatch,KH-CAB-21,L-CAB21-02,2520,B Temp-controlled 14C,Port of Cape Town,Sipho,See Export Orders
+2026-12-07,MV-0084,Transfer,KH-MCC-NV,L-MCC25-02,120,C Bonded export cage,D Dispatch,Annelie,
+2026-12-07,MV-0085,Local sale,KH-SAV-25,L-SAV25-02,60,B Temp-controlled 14C,Trade customer,Lerato,
+2026-12-08,MV-0086,Bottling receipt,KH-CHB-25,L-CHB25-02,3000,Bottling line,C Bonded export cage,Marco,
+2026-12-09,MV-0087,Local sale,KH-SAV-25,L-SAV25-02,120,B Temp-controlled 14C,Trade customer,Thabo,
+2026-12-10,MV-0088,Transfer,KH-GRM-21,L-GRM21-01,60,B Temp-controlled 14C,D Dispatch,Annelie,
+2026-12-11,MV-0089,Cycle count adj +,KH-CAB-21,L-CAB21-02,12,B Temp-controlled 14C,B Temp-controlled 14C,Lerato,
+2026-12-12,MV-0090,Export dispatch,KH-MCC-NV,L-MCC25-01,2520,B Temp-controlled 14C,Port of Cape Town,Lerato,See Export Orders
+2026-12-12,MV-0091,Bottling receipt,KH-CHR-23,L-CHR23-03,1800,Bottling line,B Temp-controlled 14C,Thabo,
+2026-12-15,MV-0092,Breakage,KH-CHB-25,L-CHB25-01,1,B Temp-controlled 14C,Write-off,Thabo,"Forklift knock, bay B-04"
+2026-12-16,MV-0093,Local sale,KH-CIN-24,L-CIN24-01,36,C Bonded export cage,Trade customer,Annelie,
+2026-12-16,MV-0094,Bottling receipt,KH-CIN-24,L-CIN24-01,2400,Bottling line,C Bonded export cage,Sipho,
+2026-12-18,MV-0095,Return from trade,KH-STR-23,L-STR23-01,12,Customer,B Temp-controlled 14C,Lerato,

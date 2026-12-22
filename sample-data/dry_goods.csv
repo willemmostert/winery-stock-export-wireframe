@@ -1,0 +1,18 @@
+item,category,supplier,unit,on_hand,weekly_usage,supplier_lead_time_wks,safety_stock_wks,unit_cost_zar
+"Burgundy bottle 750ml, antique green",Glass,Cape Glassworks (mock),bottle,42000,4800,6,2,4.1
+"Bordeaux bottle 750ml, flint",Glass,Cape Glassworks (mock),bottle,18500,3600,6,2,3.9
+Magnum bottle 1.5L,Glass,Cape Glassworks (mock),bottle,640,40,10,2,18.5
+Sparkling bottle 750ml heavy,Glass,Euro Verre (mock),bottle,3100,600,12,3,7.2
+Half bottle 375ml,Glass,Cape Glassworks (mock),bottle,2200,150,6,2,3.1
+Natural cork 45mm grade A,Closure,Iberia Cork (mock),cork,21000,5200,8,3,6.8
+Screwcap 30x60 Saranex,Closure,Screwcap supplier (mock),cap,9000,4400,4,2,1.45
+Champagne cork + muselet,Closure,Euro Verre (mock),set,2600,600,12,3,5.9
+"Tin capsule, burgundy",Capsule,Capsule Co (mock),capsule,15000,5200,6,2,1.1
+Front label: Pinotage 2023,Label,Winelands Print (mock),label,4800,1500,3,1,0.85
+Front label: Chenin Blanc 2025,Label,Winelands Print (mock),label,2400,2100,3,1,0.8
+"Back label: EU export (allergens, units)",Label,Winelands Print (mock),label,6000,1800,3,1,0.6
+Back label: US (TTB / COLA approved),Label,Winelands Print (mock),label,900,700,4,1,0.7
+"6-bottle carton, printed",Carton,Boland Packaging (mock),carton,3900,1600,3,1,9.5
+"12-bottle carton, half bottles",Carton,Boland Packaging (mock),carton,300,15,3,1,11
+Euro pallet (heat-treated ISPM 15),Logistics,Pallet Pro (mock),pallet,65,18,2,1,145
+Stretch wrap + corner boards,Logistics,Pallet Pro (mock),roll,22,9,2,1,180

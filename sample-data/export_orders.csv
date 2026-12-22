@@ -1,0 +1,15 @@
+order,market,importer,incoterm,currency,main_sku,cases,fx_to_zar,container,pallets,reefer,etd_cape_town,transit_days,status,sawis_export_cert,cert_of_analysis,cert_of_origin_eur_1,label_approval,commercial_invoice,packing_list,bill_of_lading,payment_terms
+EX-26-101,United Kingdom,Thames Fine Wines Ltd,FOB,GBP,KH-CHB-25,840,23.1,20ft,10,No,2026-10-08,18,Delivered,Yes,Yes,Yes,N/A,Yes,Yes,Yes,30 days from B/L
+EX-26-102,Netherlands,Van Dijk Wijnimport BV,FOB,EUR,KH-PIN-23,1120,19.6,20ft,16,No,2026-10-16,21,On water,Yes,Yes,Yes,N/A,Yes,Yes,Yes,Letter of credit
+EX-26-103,Germany,Rheinland Weinhandel GmbH,FCA,EUR,KH-OVC-22,420,19.6,LCL,6,No,2026-10-20,22,Booked,Yes,Yes,Yes,N/A,No,No,No,50% deposit
+EX-26-104,Sweden,Nordic Monopoly Tender (lot 14),DAP,SEK,KH-SAV-25,1680,1.72,40ft,24,No,2026-10-28,28,Production,Yes,No,No,N/A,No,No,No,60 days
+EX-26-105,United States,Hudson Valley Imports LLC,FOB,USD,KH-GRR-21,560,18.2,20ft,8,Yes,2026-11-03,30,Docs pending,Yes,Yes,Yes,Yes,No,No,No,Cash against docs
+EX-26-106,Canada,Lakeshore Liquor Board (provincial),DDP,CAD,KH-CAB-21,1260,13.1,40ft,18,No,2026-11-12,34,Booked,Yes,Yes,Yes,No,No,No,No,45 days
+EX-26-107,China,Shanghai Red Lantern Trading,CIF,USD,KH-PIN-22,1400,18.2,40ft,20,Yes,2026-11-18,32,On water,Yes,Yes,Yes,Yes,Yes,Yes,Yes,100% prepaid
+EX-26-108,Japan,Kyoto Cellar Co.,CIF,JPY,KH-CHR-23,350,0.121,LCL,5,No,2026-11-27,29,Quote,No,No,No,N/A,No,No,No,Letter of credit
+EX-26-109,Nigeria,Lagos Premium Beverages,EXW,USD,KH-ROS-25,1050,18.2,20ft,15,Yes,2026-12-01,14,Awaiting payment,Yes,Yes,N/A,N/A,No,No,No,100% prepaid
+EX-26-110,Kenya,Nairobi Vintners Ltd,FOB,USD,KH-CHB-24,700,18.2,20ft,10,Yes,2026-12-09,12,Delivered,Yes,Yes,Yes,N/A,Yes,Yes,Yes,30 days
+EX-26-111,Belgium,Brussel Grand Cru SA,FOB,EUR,KH-MCC-NV,560,19.6,20ft,8,No,2026-12-17,21,Production,Yes,No,No,N/A,No,No,No,Letter of credit
+EX-26-112,United States,Pacific Coast Wine Co.,FOB,USD,KH-SYR-22,980,18.2,20ft,14,Yes,2026-12-22,30,Booked,Yes,Yes,Yes,No,No,No,No,Cash against docs
+EX-26-113,United Kingdom,Pall Mall Merchants,DAP,GBP,KH-GRM-21,120,23.1,LCL,2,No,2026-12-29,18,Docs pending,Yes,Yes,Yes,N/A,No,No,No,30 days
+EX-26-114,Denmark,Kobenhavn Vinhus ApS,FOB,EUR,KH-GRN-23,630,19.6,20ft,9,No,2027-01-07,26,Quote,No,No,No,N/A,No,No,No,50% deposit

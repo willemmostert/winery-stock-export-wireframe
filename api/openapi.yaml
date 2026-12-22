@@ -1,0 +1,259 @@
+openapi: 3.1.0
+info:
+  title: Winery Stock & Export Control API (wireframe)
+  version: 0.1.0
+  description: |
+    Reference REST surface for the data model in /schema. Not implemented.
+    Quantities are always bottles. Money is ZAR unless a currency field says otherwise.
+    Every write that changes stock goes through POST /movements, so the ledger stays the single source of truth.
+servers:
+  - url: https://api.example.com/v1
+tags:
+  - name: Catalogue
+  - name: Stock
+  - name: Movements
+  - name: Exports
+  - name: Planning
+  - name: Counts
+paths:
+  /skus:
+    get:
+      tags: [Catalogue]
+      summary: List wines (SKU master)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Sku" } } } } }
+    post:
+      tags: [Catalogue]
+      summary: Create a SKU
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Sku" } } } }
+      responses: { "201": { description: Created } }
+
+  /stock:
+    get:
+      tags: [Stock]
+      summary: Stock on hand by lot and bin
+      parameters:
+        - { name: sku_code,  in: query, schema: { type: string } }
+        - { name: zone_code, in: query, schema: { type: string } }
+        - { name: bond,      in: query, schema: { type: string, enum: [in_bond, duty_paid] } }
+        - { name: condition, in: query, schema: { type: string, enum: [good, label_scuffed, carton_damaged, qc_hold] } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/StockPosition" } } } } }
+  /stock/{id}/hold:
+    post:
+      tags: [Stock]
+      summary: Put a stock position on hold or release it
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [condition], properties: { condition: { type: string, enum: [good, label_scuffed, carton_damaged, qc_hold] }, hold_reason: { type: string } } } } }
+      responses: { "200": { description: Updated } }
+
+  /movements:
+    get:
+      tags: [Movements]
+      summary: Ledger of stock movements
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to,   in: query, schema: { type: string, format: date } }
+        - { name: type, in: query, schema: { $ref: "#/components/schemas/MovementType" } }
+        - { name: sku_code, in: query, schema: { type: string } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Movement" } } } } }
+    post:
+      tags: [Movements]
+      summary: Record a movement (the only way stock changes)
+      description: |
+        Server derives the sign from `type`, validates that the source bin holds enough bottles,
+        updates stock_position in the same transaction, and returns the new balance.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/MovementInput" } } } }
+      responses:
+        "201": { description: Recorded, content: { application/json: { schema: { $ref: "#/components/schemas/Movement" } } } }
+        "409": { description: Insufficient stock in source bin }
+
+  /export-orders:
+    get:
+      tags: [Exports]
+      summary: Export order book with derived values (ZAR value, fill %, ETA, docs missing)
+      parameters:
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/ExportStatus" } }
+        - { name: market, in: query, schema: { type: string } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ExportOrder" } } } } }
+    post:
+      tags: [Exports]
+      summary: Create an export order (starts at status 'quote')
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ExportOrderInput" } } } }
+      responses: { "201": { description: Created } }
+  /export-orders/{ref}/status:
+    post:
+      tags: [Exports]
+      summary: Advance order status
+      description: Moving to `on_water` requires docs_missing = 0 and creates export_dispatch movements.
+      parameters: [ { name: ref, in: path, required: true, schema: { type: string } } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [status], properties: { status: { $ref: "#/components/schemas/ExportStatus" } } } } } }
+      responses: { "200": { description: Updated }, "422": { description: Documents incomplete } }
+  /export-orders/{ref}/documents:
+    get:
+      tags: [Exports]
+      summary: Document pack checklist
+      parameters: [ { name: ref, in: path, required: true, schema: { type: string } } ]
+      responses: { "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ExportDocument" } } } } } }
+    put:
+      tags: [Exports]
+      summary: Update one document's state or attach a file
+      parameters: [ { name: ref, in: path, required: true, schema: { type: string } } ]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ExportDocument" } } } }
+      responses: { "200": { description: Updated } }
+
+  /planning/reorder:
+    get:
+      tags: [Planning]
+      summary: Available-to-promise and reorder action per SKU
+      responses: { "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ReorderRow" } } } } } }
+  /planning/dry-goods:
+    get:
+      tags: [Planning]
+      summary: Packaging cover and order-by dates
+      responses: { "200": { description: OK } }
+  /dashboard:
+    get:
+      tags: [Planning]
+      summary: Headline KPIs (mirrors v_dashboard)
+      responses: { "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Dashboard" } } } } }
+
+  /cycle-counts:
+    post:
+      tags: [Counts]
+      summary: Submit a bin count. Variance over 2% sets escalate=true; adjustment movement is created on approval.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [stock_position_id, counted_bottles, counted_by], properties: { stock_position_id: { type: integer }, counted_bottles: { type: integer }, counted_by: { type: string }, cause: { type: string } } } } }
+      responses: { "201": { description: Recorded } }
+
+components:
+  schemas:
+    MovementType:
+      type: string
+      enum: [bottling_receipt, local_sale, export_dispatch, transfer, breakage, samples_marketing, cellar_door, return_from_trade, count_adj_plus, count_adj_minus]
+    ExportStatus:
+      type: string
+      enum: [quote, awaiting_payment, production, booked, docs_pending, on_water, delivered]
+    Sku:
+      type: object
+      required: [sku_code, wine_name, cultivar, vintage, format, bottles_per_case, cost_per_bottle_zar, local_wholesale_zar]
+      properties:
+        sku_code: { type: string, example: KH-PIN-23 }
+        wine_name: { type: string }
+        cultivar: { type: string }
+        vintage: { type: string, example: "2023" }
+        format: { type: string, enum: ["375ml", "750ml", "1.5L", "3L"] }
+        bottles_per_case: { type: integer }
+        cost_per_bottle_zar: { type: number }
+        local_wholesale_zar: { type: number }
+        export_fob_usd: { type: number }
+        closure: { type: string }
+        reorder_point_bottles: { type: integer }
+        bottling_lead_weeks: { type: integer }
+    StockPosition:
+      type: object
+      properties:
+        id: { type: integer }
+        sku_code: { type: string }
+        wine_name: { type: string }
+        lot_code: { type: string }
+        bottled_on: { type: string, format: date }
+        zone_code: { type: string }
+        bin_code: { type: string }
+        bond: { type: string, enum: [in_bond, duty_paid] }
+        condition: { type: string }
+        hold_reason: { type: string }
+        bottles: { type: integer }
+        full_cases: { type: integer }
+        loose_bottles: { type: integer }
+        cost_value_zar: { type: number }
+        months_in_bottle: { type: integer }
+        age_bucket: { type: string }
+    MovementInput:
+      type: object
+      required: [type, lot_code, bottles, performed_by]
+      properties:
+        type: { $ref: "#/components/schemas/MovementType" }
+        lot_code: { type: string }
+        bottles: { type: integer, minimum: 1 }
+        from_bin: { type: string }
+        to_bin: { type: string }
+        export_order: { type: string }
+        performed_by: { type: string }
+        note: { type: string }
+    Movement:
+      allOf:
+        - $ref: "#/components/schemas/MovementInput"
+        - type: object
+          properties:
+            ref: { type: string }
+            occurred_at: { type: string, format: date-time }
+            signed_bottles: { type: integer }
+    ExportOrderInput:
+      type: object
+      required: [market, importer, incoterm, currency, fx_to_zar, container, pallets, lines]
+      properties:
+        market: { type: string }
+        importer: { type: string }
+        incoterm: { type: string, enum: [EXW, FCA, FOB, CIF, DAP, DDP] }
+        currency: { type: string, example: EUR }
+        fx_to_zar: { type: number }
+        container: { type: string, enum: ["20ft", "40ft", LCL] }
+        pallets: { type: integer }
+        reefer: { type: boolean }
+        etd: { type: string, format: date }
+        transit_days: { type: integer }
+        payment_terms: { type: string }
+        lines:
+          type: array
+          items: { type: object, required: [sku_code, cases, price_per_bottle], properties: { sku_code: { type: string }, cases: { type: integer }, price_per_bottle: { type: number } } }
+    ExportOrder:
+      allOf:
+        - $ref: "#/components/schemas/ExportOrderInput"
+        - type: object
+          properties:
+            order_ref: { type: string }
+            status: { $ref: "#/components/schemas/ExportStatus" }
+            bottles: { type: integer }
+            value_ccy: { type: number }
+            value_zar: { type: number }
+            container_fill: { type: number, description: "0-1, null for LCL" }
+            eta: { type: string, format: date }
+            docs_missing: { type: integer }
+    ExportDocument:
+      type: object
+      required: [doc_type, state]
+      properties:
+        doc_type: { type: string, enum: [export_certificate, certificate_of_analysis, certificate_of_origin, label_approval, commercial_invoice, packing_list, bill_of_lading] }
+        state: { type: string, enum: ["yes", "no", n_a] }
+        file_url: { type: string }
+    ReorderRow:
+      type: object
+      properties:
+        sku_code: { type: string }
+        wine_name: { type: string }
+        on_hand: { type: integer }
+        qc_hold: { type: integer }
+        committed_exports: { type: integer }
+        available_to_promise: { type: integer }
+        avg_weekly_out: { type: number }
+        reorder_point_bottles: { type: integer }
+        bottling_lead_weeks: { type: integer }
+        action: { type: string, enum: [OK, BOOK_BOTTLING, COVER_BELOW_LEAD_TIME, OVERSOLD] }
+    Dashboard:
+      type: object
+      properties:
+        bottles_on_hand: { type: integer }
+        stock_value_zar: { type: number }
+        bottles_in_bond: { type: integer }
+        bottles_on_hold: { type: integer }
+        open_export_value_zar: { type: number }
+        orders_not_doc_ready: { type: integer }
+        skus_needing_action: { type: integer }
+        dry_goods_order_now: { type: integer }
+        cycle_count_variance_zar: { type: number }

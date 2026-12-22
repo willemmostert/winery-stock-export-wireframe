@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "Dashboard.schema.json",
+  "title": "Dashboard",
+  "type": "object",
+  "properties": {
+    "bottles_on_hand": {
+      "type": "integer"
+    },
+    "stock_value_zar": {
+      "type": "number"
+    },
+    "bottles_in_bond": {
+      "type": "integer"
+    },
+    "bottles_on_hold": {
+      "type": "integer"
+    },
+    "open_export_value_zar": {
+      "type": "number"
+    },
+    "orders_not_doc_ready": {
+      "type": "integer"
+    },
+    "skus_needing_action": {
+      "type": "integer"
+    },
+    "dry_goods_order_now": {
+      "type": "integer"
+    },
+    "cycle_count_variance_zar": {
+      "type": "number"
+    }
+  }
+}

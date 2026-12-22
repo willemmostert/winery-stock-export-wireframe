@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winery Stock & Export Control: wireframes</title>
+<style>
+  :root { --ink:#222; --mid:#777; --line:#cfcfcf; --fill:#f2f2f2; --hi:#e6e6e6; --warn:#fff1c2; --bad:#ffd6d6; --ok:#dcf2dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fafafa; }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:2px solid var(--ink); background:#fff; position:sticky; top:0; z-index:2; }
+  header b { font-size:16px; letter-spacing:.5px; }
+  header .note { margin-left:auto; font-size:12px; color:var(--mid); }
+  .wrap { display:grid; grid-template-columns: 210px 1fr; min-height: calc(100vh - 50px); }
+  nav { border-right:1px dashed var(--line); padding:16px 0; background:#fff; }
+  nav a { display:block; padding:9px 20px; color:var(--ink); text-decoration:none; border-left:3px solid transparent; }
+  nav a.on { background:var(--fill); border-left-color:var(--ink); font-weight:600; }
+  nav .sep { margin:14px 20px 6px; font-size:11px; color:var(--mid); text-transform:uppercase; letter-spacing:1px; }
+  main { padding:22px 28px 60px; }
+  section { display:none; } section.on { display:block; }
+  h1 { font-size:20px; margin:0 0 4px; } .sub { color:var(--mid); margin:0 0 18px; }
+  .row { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+  .box { border:1.5px solid var(--ink); background:#fff; border-radius:4px; padding:14px; flex:1; min-width:180px; }
+  .kpi .l { font-size:11px; color:var(--mid); text-transform:uppercase; letter-spacing:.6px; }
+  .kpi .v { font-size:24px; font-weight:700; margin-top:4px; }
+  .kpi .t { font-size:12px; color:var(--mid); }
+  .ph { border:1.5px dashed var(--mid); background:repeating-linear-gradient(45deg,#fff,#fff 8px,#f3f3f3 8px,#f3f3f3 16px); display:flex; align-items:center; justify-content:center; color:var(--mid); font-size:12px; min-height:150px; border-radius:4px; }
+  .toolbar { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .in, .btn, .sel { border:1.5px solid var(--ink); border-radius:4px; padding:6px 10px; background:#fff; font-size:13px; }
+  .in { min-width:220px; color:var(--mid); } .sel::after { content:" ▾"; }
+  .btn.p { background:var(--ink); color:#fff; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1.5px solid var(--ink); font-size:13px; }
+  th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+  th { background:var(--hi); font-size:11px; text-transform:uppercase; letter-spacing:.5px; }
+  td.n, th.n { text-align:right; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; border:1px solid var(--ink); font-size:11px; }
+  .warn { background:var(--warn); } .bad { background:var(--bad); } .ok { background:var(--ok); }
+  .anno { border-left:3px solid var(--ink); background:#fff; padding:8px 12px; margin:14px 0; font-size:12.5px; color:#444; }
+  .anno b { color:var(--ink); }
+  .bar { height:10px; background:var(--hi); border:1px solid var(--line); } .bar i { display:block; height:100%; background:#999; }
+  .steps { display:flex; gap:0; margin:8px 0 16px; } .steps div { flex:1; text-align:center; padding:7px 4px; border:1.5px solid var(--ink); border-right:none; font-size:12px; background:#fff; } .steps div:last-child { border-right:1.5px solid var(--ink); } .steps .done { background:var(--hi); } .steps .cur { background:var(--ink); color:#fff; }
+  .drawer { border:1.5px solid var(--ink); background:#fff; border-radius:4px; padding:16px; max-width:520px; }
+  .f { margin-bottom:10px; } .f label { display:block; font-size:11px; color:var(--mid); text-transform:uppercase; margin-bottom:3px; } .f .in { width:100%; display:block; }
+  .chat { border:1.5px solid var(--ink); background:#fff; border-radius:4px; padding:14px; max-width:760px; }
+  .msg { padding:9px 12px; border-radius:6px; margin:8px 0; max-width:85%; } .me { background:var(--hi); margin-left:auto; } .ai { border:1px solid var(--line); }
+  .tool { font-family: ui-monospace, Menlo, monospace; font-size:11.5px; color:var(--mid); margin:2px 0 2px 4px; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size:12px; background:var(--fill); padding:1px 4px; border-radius:3px; }
+</style>
+</head>
+<body>
+<header><b>▦ WINERY STOCK &amp; EXPORT CONTROL</b><span class="pill">wireframe v0.1</span><span class="note">Low fidelity. Layout and data only, no visual design. All data fictional.</span></header>
+<div class="wrap">
+<nav id="nav">
+  <div class="sep">Overview</div>
+  <a href="#dashboard">Dashboard</a>
+  <div class="sep">Warehouse</div>
+  <a href="#stock">Stock on hand</a>
+  <a href="#movement">Record movement</a>
+  <a href="#ledger">Movement ledger</a>
+  <a href="#counts">Cycle count</a>
+  <div class="sep">Planning</div>
+  <a href="#reorder">Reorder planner</a>
+  <a href="#drygoods">Dry goods</a>
+  <div class="sep">Exports</div>
+  <a href="#exports">Export orders</a>
+  <a href="#order">Order detail</a>
+  <div class="sep">Setup</div>
+  <a href="#skus">SKU master</a>
+  <div class="sep">AI</div>
+  <a href="#assistant">Assistant panel</a>
+</nav>
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h1>Dashboard</h1><p class="sub">Landing screen. Every tile links to the screen that explains it. Source: <code>GET /dashboard</code> → <code>v_dashboard</code></p>
+  <div class="row">
+    <div class="box kpi"><div class="l">Bottles on hand</div><div class="v">68,212</div><div class="t">11,370 cases</div></div>
+    <div class="box kpi"><div class="l">Stock at cost</div><div class="v">R 5.2 m</div><div class="t">across 33 lots</div></div>
+    <div class="box kpi"><div class="l">In bond</div><div class="v">24,880</div><div class="t">held for export</div></div>
+    <div class="box kpi"><div class="l">Open export value</div><div class="v">R 12.3 m</div><div class="t">12 orders</div></div>
+  </div>
+  <div class="row">
+    <div class="box kpi bad"><div class="l">SKUs needing action</div><div class="v">8</div><div class="t">5 oversold → Reorder planner</div></div>
+    <div class="box kpi warn"><div class="l">Orders not doc-ready</div><div class="v">8</div><div class="t">→ Export orders</div></div>
+    <div class="box kpi warn"><div class="l">Dry goods to order now</div><div class="v">9</div><div class="t">→ Dry goods</div></div>
+    <div class="box kpi"><div class="l">On hold</div><div class="v">1,674</div><div class="t">QC / damage</div></div>
+  </div>
+  <div class="row">
+    <div class="box"><b>Export value by market</b><div class="ph" style="margin-top:8px">horizontal bar chart · ZAR · 12 markets</div></div>
+    <div class="box"><b>Stock by zone</b><div class="ph" style="margin-top:8px">bar · bottles · A / B / C / D</div></div>
+    <div class="box"><b>Stock ageing</b><div class="ph" style="margin-top:8px">bar · 0-6 / 6-18 / 18-36 / 36+ months</div></div>
+  </div>
+  <div class="row">
+    <div class="box"><b>Export pipeline</b><div class="ph" style="margin-top:8px">funnel · quote → delivered · count per status</div></div>
+    <div class="box"><b>Needs attention today</b>
+      <table style="margin-top:8px"><tr><td><span class="pill bad">Oversold</span></td><td>Sauvignon Blanc 2025: −6,134 btl</td></tr><tr><td><span class="pill warn">Docs</span></td><td>EX-26-105 USA: 3 documents missing, ETD in 4 days</td></tr><tr><td><span class="pill warn">Glass</span></td><td>Flint Bordeaux: order by today</td></tr><tr><td><span class="pill bad">Count</span></td><td>Bin B-07-3: −12 btl (−2.4%)</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<!-- STOCK -->
+<section id="stock">
+  <h1>Stock on hand</h1><p class="sub">One row per lot per bin. Source: <code>GET /stock</code> → <code>v_stock_on_hand</code></p>
+  <div class="toolbar"><span class="in">🔍 Search wine, lot, bin…</span><span class="sel">Zone: all</span><span class="sel">Bond: all</span><span class="sel">Condition: all</span><span class="sel">Age: all</span><span class="btn" style="margin-left:auto">Export CSV</span><span class="btn p">+ Record movement</span></div>
+  <table>
+    <tr><th>SKU</th><th>Wine</th><th>Lot</th><th>Bottled</th><th>Bin</th><th>Bond</th><th class="n">Cases</th><th class="n">Loose</th><th class="n">Bottles</th><th class="n">Value</th><th>Age</th><th>Condition</th><th></th></tr>
+    <tr><td>KH-PIN-23</td><td>Pinotage 2023</td><td>L-PIN23-01</td><td>12 Mar 2025</td><td>B-04-2</td><td>Duty paid</td><td class="n">380</td><td class="n">2</td><td class="n">2,282</td><td class="n">R134,638</td><td>18-36 m</td><td><span class="pill ok">Good</span></td><td>⋯</td></tr>
+    <tr><td>KH-PIN-23</td><td>Pinotage 2023</td><td>L-PIN23-02</td><td>02 Jun 2025</td><td>B-09-1</td><td>In bond</td><td class="n">279</td><td class="n">0</td><td class="n">1,674</td><td class="n">R98,766</td><td>18-36 m</td><td><span class="pill bad">QC hold</span></td><td>⋯</td></tr>
+    <tr><td>KH-GRM-21</td><td>Granite Ridge MAGNUM</td><td>L-GRM21-01</td><td>20 Aug 2023</td><td>C-02-1</td><td>In bond</td><td class="n">41</td><td class="n">1</td><td class="n">124</td><td class="n">R38,440</td><td>36 m+</td><td><span class="pill ok">Good</span></td><td>⋯</td></tr>
+    <tr><td>KH-CHB-25</td><td>Chenin Blanc 2025</td><td>L-CHB25-01</td><td>04 Sep 2026</td><td>D-01-1</td><td>Duty paid</td><td class="n">212</td><td class="n">4</td><td class="n">1,276</td><td class="n">R49,764</td><td>0-6 m</td><td><span class="pill warn">Label scuffed</span></td><td>⋯</td></tr>
+    <tr><td colspan="13" style="color:var(--mid);text-align:center">… 29 more rows · paginated · sticky header</td></tr>
+  </table>
+  <div class="anno"><b>Row menu ⋯</b> Move · Put on hold / release · Count this bin · View lot history (filtered ledger) · Print bin label.</div>
+  <div class="anno"><b>Cases + loose</b> are display only. The system stores bottles so magnums (3/case) and halves (12/case) reconcile.</div>
+</section>
+
+<!-- RECORD MOVEMENT -->
+<section id="movement">
+  <h1>Record movement</h1><p class="sub">The only way stock changes. Drawer opened from any screen. Source: <code>POST /movements</code></p>
+  <div class="row" style="align-items:flex-start">
+  <div class="drawer">
+    <div class="f"><label>Movement type</label><span class="in sel">Local sale</span></div>
+    <div class="f"><label>Wine / lot</label><span class="in">KH-PIN-22 · L-PIN22-01 · B-03-2 (2,171 btl available)</span></div>
+    <div class="row" style="margin:0"><div class="f" style="flex:1"><label>Cases</label><span class="in">20</span></div><div class="f" style="flex:1"><label>+ loose bottles</label><span class="in">0</span></div><div class="f" style="flex:1"><label>= bottles</label><span class="in">120</span></div></div>
+    <div class="row" style="margin:0"><div class="f" style="flex:1"><label>From bin</label><span class="in">B-03-2</span></div><div class="f" style="flex:1"><label>To</label><span class="in">Trade customer</span></div></div>
+    <div class="f"><label>Reference / note</label><span class="in">Invoice INV-4471</span></div>
+    <div class="anno" style="margin:6px 0 12px">Stock after: <b>2,051 btl</b> in B-03-2 · effect <b>−120</b></div>
+    <span class="btn">Cancel</span> <span class="btn p">Record</span>
+  </div>
+  <div style="flex:1;min-width:260px">
+    <div class="anno"><b>Type drives the form.</b> Bottling receipt asks for the new lot code and bottling date. Transfer asks for from and to bins. Export dispatch asks for the export order. Breakage asks for a reason.</div>
+    <div class="anno"><b>Validation.</b> Cannot take a bin below zero (409). Cannot sell stock on hold. Duty-paid sale from an in-bond position warns that it is an excise event.</div>
+    <div class="anno"><b>Sign is automatic.</b> Users always type a positive number.</div>
+  </div></div>
+</section>
+
+<!-- LEDGER -->
+<section id="ledger">
+  <h1>Movement ledger</h1><p class="sub">Append-only audit trail. Corrections are new movements, never edits. Source: <code>GET /movements</code></p>
+  <div class="toolbar"><span class="sel">Date: Oct to Dec 2026</span><span class="sel">Type: all</span><span class="sel">SKU: all</span><span class="sel">Person: all</span><span class="btn" style="margin-left:auto">Export CSV</span></div>
+  <table>
+    <tr><th>Date</th><th>Ref</th><th>Type</th><th>SKU</th><th>Lot</th><th class="n">Bottles</th><th class="n">Effect</th><th>From</th><th>To</th><th>By</th><th>Note</th></tr>
+    <tr><td>19 Dec</td><td>MV-0095</td><td>Export dispatch</td><td>KH-CAB-21</td><td>L-CAB21-02</td><td class="n">2,520</td><td class="n" style="color:#a00">−2,520</td><td>C-05-1</td><td>Port</td><td>Sipho</td><td>EX-26-106</td></tr>
+    <tr><td>18 Dec</td><td>MV-0094</td><td>Bottling receipt</td><td>KH-CHB-25</td><td>L-CHB25-02</td><td class="n">3,000</td><td class="n" style="color:#070">+3,000</td><td>Bottling line</td><td>B-02-1</td><td>Annelie</td><td></td></tr>
+    <tr><td>18 Dec</td><td>MV-0093</td><td>Transfer</td><td>KH-ROS-25</td><td>L-ROS25-01</td><td class="n">240</td><td class="n">0</td><td>B-06-3</td><td>D-01-2</td><td>Thabo</td><td>Pick for Friday</td></tr>
+    <tr><td>17 Dec</td><td>MV-0092</td><td>Breakage</td><td>KH-SYR-22</td><td>L-SYR22-01</td><td class="n">4</td><td class="n" style="color:#a00">−4</td><td>B-04-1</td><td>Write-off</td><td>Marco</td><td>Forklift knock</td></tr>
+  </table>
+  <div class="row" style="margin-top:14px"><div class="box"><b>Movement mix</b><div class="ph" style="margin-top:8px">stacked bar per week · in vs out by type</div></div></div>
+</section>
+
+<!-- COUNTS -->
+<section id="counts">
+  <h1>Cycle count</h1><p class="sub">Weekly rolling count of a bin sample. Mobile-first in practice. Source: <code>POST /cycle-counts</code> → <code>v_cycle_count</code></p>
+  <div class="toolbar"><span class="sel">Count: 14 Dec 2026</span><span class="btn">Generate this week's sample (14 bins)</span><span class="btn p" style="margin-left:auto">Approve adjustments</span></div>
+  <table>
+    <tr><th>Bin</th><th>SKU</th><th>Lot</th><th class="n">System</th><th class="n">Counted</th><th class="n">Variance</th><th class="n">%</th><th class="n">Value</th><th>Escalate</th><th>Likely cause</th></tr>
+    <tr><td>B-07-3</td><td>KH-SAV-25</td><td>L-SAV25-01</td><td class="n">498</td><td class="n">486</td><td class="n" style="color:#a00">−12</td><td class="n">−2.4%</td><td class="n">−R492</td><td><span class="pill bad">YES</span></td><td>Samples not logged</td></tr>
+    <tr><td>B-02-1</td><td>KH-CHB-25</td><td>L-CHB25-01</td><td class="n">1,276</td><td class="n">1,276</td><td class="n">0</td><td class="n">0.0%</td><td class="n">R0</td><td>no</td><td></td></tr>
+    <tr><td>C-02-1</td><td>KH-GRM-21</td><td>L-GRM21-01</td><td class="n">124</td><td class="n">123</td><td class="n" style="color:#a00">−1</td><td class="n">−0.8%</td><td class="n">−R310</td><td>no</td><td>Unrecorded breakage</td></tr>
+  </table>
+  <div class="anno"><b>Blind count option:</b> hide the system figure from the counter so they count rather than confirm.</div>
+</section>
+
+<!-- REORDER -->
+<section id="reorder">
+  <h1>Reorder planner</h1><p class="sub">Available to promise = on hand − holds − committed exports. Source: <code>GET /planning/reorder</code> → <code>v_reorder_planner</code></p>
+  <div class="toolbar"><span class="sel">Show: needs action</span><span class="btn" style="margin-left:auto">Create bottling plan</span></div>
+  <table>
+    <tr><th>SKU</th><th>Wine</th><th class="n">On hand</th><th class="n">Hold</th><th class="n">Committed</th><th class="n">ATP</th><th class="n">Wkly out</th><th class="n">Cover (wks)</th><th class="n">Reorder pt</th><th class="n">Lead</th><th>Action</th></tr>
+    <tr><td>KH-SAV-25</td><td>Sauvignon Blanc 2025</td><td class="n">3,946</td><td class="n">0</td><td class="n">10,080</td><td class="n" style="color:#a00"><b>−6,134</b></td><td class="n">274</td><td class="n">short</td><td class="n">600</td><td class="n">4</td><td><span class="pill bad">Oversold: re-allocate</span></td></tr>
+    <tr><td>KH-SYR-22</td><td>Swartland Syrah 2022</td><td class="n">5,906</td><td class="n">0</td><td class="n">5,880</td><td class="n">26</td><td class="n">140</td><td class="n">0.2</td><td class="n">600</td><td class="n">4</td><td><span class="pill warn">Book bottling run</span></td></tr>
+    <tr><td>KH-PIN-23</td><td>Pinotage 2023</td><td class="n">3,978</td><td class="n">1,674</td><td class="n">0</td><td class="n">2,304</td><td class="n">81</td><td class="n">28.6</td><td class="n">900</td><td class="n">4</td><td><span class="pill ok">OK</span></td></tr>
+  </table>
+  <div class="anno"><b>Click an OVERSOLD row</b> → side panel listing the competing export orders, ETDs and options: split shipment · substitute vintage (shows next vintage ATP) · pull bottling forward (checks Dry goods).</div>
+</section>
+
+<!-- DRY GOODS -->
+<section id="drygoods">
+  <h1>Dry goods</h1><p class="sub">Packaging that gates every bottling run. Source: <code>GET /planning/dry-goods</code> → <code>v_dry_goods</code></p>
+  <table>
+    <tr><th>Item</th><th>Category</th><th>Supplier</th><th class="n">On hand</th><th class="n">Wkly use</th><th>Cover</th><th class="n">Lead</th><th class="n">Safety</th><th>Order by</th><th>Status</th></tr>
+    <tr><td>Front label: Chenin 2025</td><td>Label</td><td>Print supplier</td><td class="n">2,400</td><td class="n">2,100</td><td><div class="bar" style="width:90px"><i style="width:15%"></i></div> 1.1 wk</td><td class="n">1</td><td class="n">3</td><td>passed</td><td><span class="pill bad">ORDER NOW</span></td></tr>
+    <tr><td>Natural cork 45mm</td><td>Closure</td><td>Cork supplier</td><td class="n">21,000</td><td class="n">5,200</td><td><div class="bar" style="width:90px"><i style="width:45%"></i></div> 4.0 wk</td><td class="n">8</td><td class="n">3</td><td>passed</td><td><span class="pill bad">ORDER NOW</span></td></tr>
+    <tr><td>Euro pallet ISPM 15</td><td>Logistics</td><td>Pallet supplier</td><td class="n">65</td><td class="n">18</td><td><div class="bar" style="width:90px"><i style="width:50%"></i></div> 3.6 wk</td><td class="n">2</td><td class="n">1</td><td>29 Dec</td><td><span class="pill ok">OK</span></td></tr>
+  </table>
+  <div class="anno"><b>Link to bottling:</b> a planned bottling run reserves glass, closures, capsules, labels and cartons (bill of materials per SKU). Phase 2.</div>
+</section>
+
+<!-- EXPORTS -->
+<section id="exports">
+  <h1>Export orders</h1><p class="sub">Order book from quote to delivered. Source: <code>GET /export-orders</code> → <code>v_export_order</code></p>
+  <div class="toolbar"><span class="sel">View: Table</span><span class="sel">Board (by status)</span><span class="sel">Market: all</span><span class="btn p" style="margin-left:auto">+ New export order</span></div>
+  <table>
+    <tr><th>Order</th><th>Market</th><th>Importer</th><th>Terms</th><th class="n">Cases</th><th class="n">Value (ccy)</th><th class="n">Value (ZAR)</th><th>Container</th><th>Fill</th><th>ETD</th><th>ETA</th><th>Status</th><th>Docs</th></tr>
+    <tr><td>EX-26-102</td><td>Netherlands</td><td>Importer B.V.</td><td>FOB</td><td class="n">1,120</td><td class="n">€61,757</td><td class="n">R1,210,433</td><td>20ft</td><td><div class="bar" style="width:70px"><i style="width:100%;background:#c66"></i></div> 160%</td><td>15 Oct</td><td>05 Nov</td><td><span class="pill">On water</span></td><td><span class="pill ok">Ready</span></td></tr>
+    <tr><td>EX-26-105</td><td>USA</td><td>Importer LLC</td><td>FOB</td><td class="n">560</td><td class="n">$82,320</td><td class="n">R1,498,224</td><td>20ft</td><td><div class="bar" style="width:70px"><i style="width:80%"></i></div> 80%</td><td>05 Nov</td><td>05 Dec</td><td><span class="pill">Docs pending</span></td><td><span class="pill warn">3 missing</span></td></tr>
+    <tr><td>EX-26-104</td><td>Sweden</td><td>Monopoly tender</td><td>DAP</td><td class="n">1,680</td><td class="n">kr 382,600</td><td class="n">R658,072</td><td>40ft</td><td><div class="bar" style="width:70px"><i style="width:100%"></i></div> 120%</td><td>29 Oct</td><td>26 Nov</td><td><span class="pill">Production</span></td><td><span class="pill warn">6 missing</span></td></tr>
+  </table>
+  <div class="anno"><b>Board view:</b> one column per status (quote → delivered), cards draggable. Dragging to <i>On water</i> is blocked until docs are ready.</div>
+</section>
+
+<!-- ORDER DETAIL -->
+<section id="order">
+  <h1>EX-26-105 · USA · Importer LLC</h1><p class="sub">Order detail. Source: <code>GET /export-orders/{ref}</code>, <code>/documents</code></p>
+  <div class="steps"><div class="done">Quote</div><div class="done">Awaiting payment</div><div class="done">Production</div><div class="done">Booked</div><div class="cur">Docs pending</div><div>On water</div><div>Delivered</div></div>
+  <div class="row">
+    <div class="box"><b>Lines</b><table style="margin-top:8px"><tr><th>SKU</th><th class="n">Cases</th><th class="n">Btl</th><th class="n">$/btl</th><th class="n">ATP after</th></tr><tr><td>KH-GRR-21</td><td class="n">560</td><td class="n">3,360</td><td class="n">24.50</td><td class="n">1,516</td></tr></table>
+      <p style="font-size:12px;color:var(--mid)">FX booked: 18.20 · $82,320 = R1,498,224 · Cash against documents</p></div>
+    <div class="box"><b>Shipping</b><p>FOB Cape Town · 20ft reefer · 8 pallets (80%)<br>ETD 05 Nov · 30 days · ETA 05 Dec</p><div class="ph" style="min-height:80px">container fill diagram · 8 of 10 slots</div></div>
+  </div>
+  <div class="box"><b>Document pack</b>
+    <table style="margin-top:8px"><tr><th>Document</th><th>Supplied by</th><th>State</th><th>File</th></tr>
+      <tr><td>Export certificate</td><td>Industry body</td><td><span class="pill ok">Yes</span></td><td>📎 cert.pdf</td></tr>
+      <tr><td>Certificate of analysis</td><td>Lab</td><td><span class="pill ok">Yes</span></td><td>📎 coa.pdf</td></tr>
+      <tr><td>Certificate of origin</td><td>Chamber of commerce</td><td><span class="pill ok">Yes</span></td><td>📎</td></tr>
+      <tr><td>Label approval</td><td>Importer / regulator</td><td><span class="pill ok">Yes</span></td><td>📎</td></tr>
+      <tr><td>Commercial invoice</td><td>Finance</td><td><span class="pill bad">No</span></td><td>Upload</td></tr>
+      <tr><td>Packing list</td><td>Warehouse</td><td><span class="pill bad">No</span></td><td>Generate from lines</td></tr>
+      <tr><td>Bill of lading</td><td>Freight forwarder</td><td><span class="pill bad">No</span></td><td>Upload</td></tr>
+    </table>
+    <p style="margin-top:12px"><span class="btn">Generate packing list</span> <span class="btn" style="opacity:.4">Mark on water (blocked: 3 docs missing)</span></p>
+  </div>
+</section>
+
+<!-- SKUS -->
+<section id="skus">
+  <h1>SKU master</h1><p class="sub">The one place each wine is defined. Source: <code>/skus</code></p>
+  <div class="toolbar"><span class="in">🔍 Search…</span><span class="btn p" style="margin-left:auto">+ New SKU</span></div>
+  <table><tr><th>SKU</th><th>Wine</th><th>Cultivar</th><th>Vintage</th><th>Format</th><th class="n">Btl/case</th><th class="n">Cost</th><th class="n">Wholesale</th><th class="n">Export FOB</th><th class="n">Margin</th><th class="n">Reorder pt</th><th class="n">Lead</th></tr>
+  <tr><td>KH-PIN-23</td><td>Pinotage</td><td>Pinotage</td><td>2023</td><td>750ml</td><td class="n">6</td><td class="n">R59.00</td><td class="n">R165.00</td><td class="n">$9.90</td><td class="n">64%</td><td class="n">900</td><td class="n">4 wk</td></tr>
+  <tr><td>KH-GRM-21</td><td>Granite Ridge MAGNUM</td><td>Cape Blend</td><td>2021</td><td>1.5L</td><td class="n">3</td><td class="n">R310.00</td><td class="n">R950.00</td><td class="n">$54.00</td><td class="n">67%</td><td class="n">120</td><td class="n">4 wk</td></tr>
+  <tr><td>KH-STR-23</td><td>Straw Wine</td><td>Chenin Blanc</td><td>2023</td><td>375ml</td><td class="n">12</td><td class="n">R95.00</td><td class="n">R280.00</td><td class="n">$16.20</td><td class="n">66%</td><td class="n">120</td><td class="n">4 wk</td></tr></table>
+</section>
+
+<!-- ASSISTANT -->
+<section id="assistant">
+  <h1>Assistant panel</h1><p class="sub">AI side panel available on every screen. Tools: <code>ai/tools.json</code> · Prompt: <code>ai/agent-system-prompt.md</code></p>
+  <div class="chat">
+    <div class="msg me">Can we take another 300 cases of the Sauvignon Blanc for the UK?</div>
+    <div class="tool">→ available_to_promise(sku_code="KH-SAV-25")</div>
+    <div class="tool">→ list_export_orders(status="production")</div>
+    <div class="msg ai">No. Sauvignon Blanc 2025 is already <b>oversold by 6,134 bottles</b> (1,022 cases). The Sweden tender EX-26-104 holds 10,080 bottles against 3,946 on hand.<br><br>Options: bring the next bottling run forward (labels need ordering first, 1-week lead), offer the 2024 Chenin as a substitute (3,653 bottles available), or split the Sweden shipment.</div>
+    <div class="msg me">Order the Chenin 2025 labels.</div>
+    <div class="msg ai">That needs a purchase order, which this system does not raise. I can flag it on the dry goods screen and draft the email to the print supplier. Shall I?</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><span class="in" style="flex:1">Ask about stock, orders, documents…</span><span class="btn p">Send</span></div>
+  </div>
+  <div class="anno"><b>Write actions</b> (record_movement, set_stock_hold, create_export_order, advance_export_status, submit_cycle_count) show a confirmation card with the exact change before anything is posted.</div>
+</section>
+
+</main></div>
+<script>
+  const show = () => {
+    const id = (location.hash || '#dashboard').slice(1);
+    document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

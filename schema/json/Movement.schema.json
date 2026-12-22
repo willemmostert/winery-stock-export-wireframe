@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "Movement.schema.json",
+  "title": "Movement",
+  "allOf": [
+    {
+      "$ref": "./MovementInput.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "signed_bottles": {
+          "type": "integer"
+        }
+      }
+    }
+  ]
+}

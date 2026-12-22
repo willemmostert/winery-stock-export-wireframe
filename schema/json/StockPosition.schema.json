@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "StockPosition.schema.json",
+  "title": "StockPosition",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "sku_code": {
+      "type": "string"
+    },
+    "wine_name": {
+      "type": "string"
+    },
+    "lot_code": {
+      "type": "string"
+    },
+    "bottled_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "zone_code": {
+      "type": "string"
+    },
+    "bin_code": {
+      "type": "string"
+    },
+    "bond": {
+      "type": "string",
+      "enum": [
+        "in_bond",
+        "duty_paid"
+      ]
+    },
+    "condition": {
+      "type": "string"
+    },
+    "hold_reason": {
+      "type": "string"
+    },
+    "bottles": {
+      "type": "integer"
+    },
+    "full_cases": {
+      "type": "integer"
+    },
+    "loose_bottles": {
+      "type": "integer"
+    },
+    "cost_value_zar": {
+      "type": "number"
+    },
+    "months_in_bottle": {
+      "type": "integer"
+    },
+    "age_bucket": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "MovementInput.schema.json",
+  "title": "MovementInput",
+  "type": "object",
+  "required": [
+    "type",
+    "lot_code",
+    "bottles",
+    "performed_by"
+  ],
+  "properties": {
+    "type": {
+      "$ref": "./MovementType.schema.json"
+    },
+    "lot_code": {
+      "type": "string"
+    },
+    "bottles": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "from_bin": {
+      "type": "string"
+    },
+    "to_bin": {
+      "type": "string"
+    },
+    "export_order": {
+      "type": "string"
+    },
+    "performed_by": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

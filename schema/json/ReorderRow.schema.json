@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ReorderRow.schema.json",
+  "title": "ReorderRow",
+  "type": "object",
+  "properties": {
+    "sku_code": {
+      "type": "string"
+    },
+    "wine_name": {
+      "type": "string"
+    },
+    "on_hand": {
+      "type": "integer"
+    },
+    "qc_hold": {
+      "type": "integer"
+    },
+    "committed_exports": {
+      "type": "integer"
+    },
+    "available_to_promise": {
+      "type": "integer"
+    },
+    "avg_weekly_out": {
+      "type": "number"
+    },
+    "reorder_point_bottles": {
+      "type": "integer"
+    },
+    "bottling_lead_weeks": {
+      "type": "integer"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "BOOK_BOTTLING",
+        "COVER_BELOW_LEAD_TIME",
+        "OVERSOLD"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ExportOrderInput.schema.json",
+  "title": "ExportOrderInput",
+  "type": "object",
+  "required": [
+    "market",
+    "importer",
+    "incoterm",
+    "currency",
+    "fx_to_zar",
+    "container",
+    "pallets",
+    "lines"
+  ],
+  "properties": {
+    "market": {
+      "type": "string"
+    },
+    "importer": {
+      "type": "string"
+    },
+    "incoterm": {
+      "type": "string",
+      "enum": [
+        "EXW",
+        "FCA",
+        "FOB",
+        "CIF",
+        "DAP",
+        "DDP"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "example": "EUR"
+    },
+    "fx_to_zar": {
+      "type": "number"
+    },
+    "container": {
+      "type": "string",
+      "enum": [
+        "20ft",
+        "40ft",
+        "LCL"
+      ]
+    },
+    "pallets": {
+      "type": "integer"
+    },
+    "reefer": {
+      "type": "boolean"
+    },
+    "etd": {
+      "type": "string",
+      "format": "date"
+    },
+    "transit_days": {
+      "type": "integer"
+    },
+    "payment_terms": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sku_code",
+          "cases",
+          "price_per_bottle"
+        ],
+        "properties": {
+          "sku_code": {
+            "type": "string"
+          },
+          "cases": {
+            "type": "integer"
+          },
+          "price_per_bottle": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

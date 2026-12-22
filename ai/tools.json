@@ -1,0 +1,142 @@
+{
+  "_readme": "Function / tool definitions for an AI agent operating the system. JSON Schema input format works with Anthropic tool use, OpenAI function calling and MCP servers (wrap each as an MCP tool). Read-only tools are safe to auto-run; tools marked requires_confirmation change stock or commit to customers and should be approved by a human.",
+  "tools": [
+    {
+      "name": "get_dashboard",
+      "description": "Headline KPIs: bottles on hand, stock value, bottles in bond, bottles on hold, open export value, orders missing documents, SKUs needing action, dry goods to order now, cycle count variance. Call this first when asked 'how are we doing'.",
+      "read_only": true,
+      "input_schema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "search_stock",
+      "description": "Stock on hand by lot and bin. Filter by SKU, zone, bond status or condition. Quantities are bottles; full_cases and loose_bottles are also returned.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sku_code": { "type": "string" },
+          "zone_code": { "type": "string" },
+          "bond": { "type": "string", "enum": ["in_bond", "duty_paid"] },
+          "condition": { "type": "string", "enum": ["good", "label_scuffed", "carton_damaged", "qc_hold"] }
+        }
+      }
+    },
+    {
+      "name": "available_to_promise",
+      "description": "How many bottles of a SKU can still be sold: on hand minus QC holds minus bottles committed to open export orders. Always call before confirming a quantity to a customer.",
+      "read_only": true,
+      "input_schema": { "type": "object", "required": ["sku_code"], "properties": { "sku_code": { "type": "string" } } }
+    },
+    {
+      "name": "get_reorder_actions",
+      "description": "Every SKU with its action: OK, BOOK_BOTTLING, COVER_BELOW_LEAD_TIME or OVERSOLD. Use for weekly planning and to warn about oversold wines.",
+      "read_only": true,
+      "input_schema": { "type": "object", "properties": { "only_actions": { "type": "boolean", "description": "Return only rows where action is not OK" } } }
+    },
+    {
+      "name": "get_dry_goods_alerts",
+      "description": "Packaging items (glass, closures, labels, cartons, pallets) with weeks of cover, order-by date and status ORDER_NOW / ORDER_THIS_WEEK / OK.",
+      "read_only": true,
+      "input_schema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "list_export_orders",
+      "description": "Export order book with ZAR value, container fill, ETA and number of missing documents.",
+      "read_only": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string", "enum": ["quote", "awaiting_payment", "production", "booked", "docs_pending", "on_water", "delivered"] },
+          "market": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "check_export_documents",
+      "description": "Document pack for one order: export certificate, certificate of analysis, certificate of origin, label approval, commercial invoice, packing list, bill of lading. Returns which are missing.",
+      "read_only": true,
+      "input_schema": { "type": "object", "required": ["order_ref"], "properties": { "order_ref": { "type": "string" } } }
+    },
+    {
+      "name": "record_movement",
+      "description": "Record a stock movement. The only way stock changes. The server derives the sign from the type and rejects moves that would take a bin below zero.",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["type", "lot_code", "bottles", "performed_by"],
+        "properties": {
+          "type": { "type": "string", "enum": ["bottling_receipt", "local_sale", "export_dispatch", "transfer", "breakage", "samples_marketing", "cellar_door", "return_from_trade", "count_adj_plus", "count_adj_minus"] },
+          "lot_code": { "type": "string" },
+          "bottles": { "type": "integer", "minimum": 1 },
+          "from_bin": { "type": "string" },
+          "to_bin": { "type": "string" },
+          "export_order": { "type": "string" },
+          "performed_by": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "set_stock_hold",
+      "description": "Put a stock position on QC / damage hold or release it to 'good'. Held stock is excluded from available to promise.",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["stock_position_id", "condition"],
+        "properties": {
+          "stock_position_id": { "type": "integer" },
+          "condition": { "type": "string", "enum": ["good", "label_scuffed", "carton_damaged", "qc_hold"] },
+          "hold_reason": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "create_export_order",
+      "description": "Create an export order at status 'quote'. Check available_to_promise for each line first.",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["market", "importer", "incoterm", "currency", "fx_to_zar", "container", "pallets", "lines"],
+        "properties": {
+          "market": { "type": "string" },
+          "importer": { "type": "string" },
+          "incoterm": { "type": "string", "enum": ["EXW", "FCA", "FOB", "CIF", "DAP", "DDP"] },
+          "currency": { "type": "string" },
+          "fx_to_zar": { "type": "number" },
+          "container": { "type": "string", "enum": ["20ft", "40ft", "LCL"] },
+          "pallets": { "type": "integer" },
+          "etd": { "type": "string", "format": "date" },
+          "lines": { "type": "array", "items": { "type": "object", "required": ["sku_code", "cases", "price_per_bottle"], "properties": { "sku_code": { "type": "string" }, "cases": { "type": "integer" }, "price_per_bottle": { "type": "number" } } } }
+        }
+      }
+    },
+    {
+      "name": "advance_export_status",
+      "description": "Move an export order to its next status. Moving to on_water is refused while any document is missing, and creates the export_dispatch movements.",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["order_ref", "status"],
+        "properties": {
+          "order_ref": { "type": "string" },
+          "status": { "type": "string", "enum": ["awaiting_payment", "production", "booked", "docs_pending", "on_water", "delivered"] }
+        }
+      }
+    },
+    {
+      "name": "submit_cycle_count",
+      "description": "Submit a physical bin count. Variance over 2% is escalated for approval before an adjustment movement is posted.",
+      "requires_confirmation": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["stock_position_id", "counted_bottles", "counted_by"],
+        "properties": {
+          "stock_position_id": { "type": "integer" },
+          "counted_bottles": { "type": "integer" },
+          "counted_by": { "type": "string" },
+          "cause": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

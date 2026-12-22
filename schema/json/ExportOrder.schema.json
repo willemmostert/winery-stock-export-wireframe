@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ExportOrder.schema.json",
+  "title": "ExportOrder",
+  "allOf": [
+    {
+      "$ref": "./ExportOrderInput.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "order_ref": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "./ExportStatus.schema.json"
+        },
+        "bottles": {
+          "type": "integer"
+        },
+        "value_ccy": {
+          "type": "number"
+        },
+        "value_zar": {
+          "type": "number"
+        },
+        "container_fill": {
+          "type": "number",
+          "description": "0-1, null for LCL"
+        },
+        "eta": {
+          "type": "string",
+          "format": "date"
+        },
+        "docs_missing": {
+          "type": "integer"
+        }
+      }
+    }
+  ]
+}
